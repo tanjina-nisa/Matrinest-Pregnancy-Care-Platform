@@ -14,6 +14,17 @@ MatriNest focuses on delivering a seamless healthcare experience while ensuring 
 
 ---
 
+## 🔗 Live Links
+
+- **Full app (Django backend + database):** https://matrinest.onrender.com
+- **Frontend preview (static pages, hosted on Vercel):**
+  - https://matrinest-pregnancy-care-platform-git-main-tanjina-nisa1.vercel.app/
+  - https://matrinest-pregnancy-care-platform-mde2np4k9-tanjina-nisa1.vercel.app/
+
+> The Vercel site only shows the HTML pages. Forms and logins work only on the Render app, because they need the Django backend.
+
+---
+
 ## ✨ Features
 
 ### 👩 Patient
