@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Home — MatriNest{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Your dashboard</span>
+    <h1>Welcome back, {{ user.display_name }}.</h1>
+    <p>{% if user.is_patient %}Pick up where you left off, or jump straight into a service below.{% elif user.is_doctor %}Review the appointment requests waiting for you.{% else %}Manage the medicine corner and system settings.{% endif %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {% if user.is_patient %}
+      <div class="grid grid-4">
+        <a href="{% url 'appointments' %}" class="card service-card"><div class="icon-badge">🩺</div><h3>Book an appointment</h3><p>Doctors and nurses across 5 specializations.</p></a>
+        <a href="{% url 'medicine_list' %}" class="card service-card"><div class="icon-badge">💊</div><h3>Medicine corner</h3><p>Browse trusted medicines.</p></a>
+        <a href="{% url 'health' %}" class="card service-card"><div class="icon-badge">📈</div><h3>Track your health</h3><p>Log weight, blood pressure and glucose.</p></a>
+        <a href="{% url 'mental' %}" class="card service-card"><div class="icon-badge">🤍</div><h3>Mental wellness</h3><p>A quiet space to check in with yourself.</p></a>
+        <a href="{% url 'ambulance' %}" class="card service-card"><div class="icon-badge">🚑</div><h3>Book an ambulance</h3><p>Fast dispatch when minutes matter.</p></a>
+        <a href="{% url 'emergency' %}" class="card service-card"><div class="icon-badge">🆘</div><h3>Emergency alert</h3><p>One-tap SOS for urgent situations.</p></a>
+        <a href="{% url 'nurse' %}" class="card service-card"><div class="icon-badge">🧑‍⚕️</div><h3>Hire a nurse</h3><p>Screened nursing support, on demand.</p></a>
+        <a href="{% url 'profile' %}" class="card service-card"><div class="icon-badge">👤</div><h3>Your profile</h3><p>Manage your details and care preferences.</p></a>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:40px;">
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:12px;">Upcoming appointments</h3>
+          {% for appt in upcoming %}
+            <p><strong>{{ appt.doctor.display_name|default:"Doctor" }}</strong> · {{ appt.specialization }} · {{ appt.date }} {{ appt.time|time:"H:i" }} <span class="status-pill">{{ appt.get_status_display }}</span></p>
+          {% empty %}<p class="muted">Nothing scheduled. <a href="{% url 'appointments' %}">Book one</a>.</p>{% endfor %}
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:12px;">Recent health entries</h3>
+          {% for entry in recent_health %}
+            <p>{{ entry.date }} · {% if entry.weight_kg %}{{ entry.weight_kg }} kg{% endif %}{% if entry.blood_pressure %} · BP {{ entry.blood_pressure }}{% endif %}{% if entry.glucose_mg_dl %} · glucose {{ entry.glucose_mg_dl }}{% endif %}</p>
+          {% empty %}<p class="muted">No entries yet. <a href="{% url 'health' %}">Add your first reading</a>.</p>{% endfor %}
+        </div>
+      </div>
+
+    {% elif user.is_doctor %}
+      <div class="grid grid-2">
+        <a href="{% url 'doctor_appointments' %}" class="card service-card"><div class="icon-badge">🩺</div><h3>Patient requests</h3><p>Confirm, complete or cancel appointments.</p></a>
+        <a href="{% url 'profile' %}" class="card service-card"><div class="icon-badge">👤</div><h3>Your profile</h3><p>Keep your specialization and details current.</p></a>
+      </div>
+
+    {% else %}
+      <div class="grid grid-2">
+        <a href="{% url 'medicine_list' %}" class="card service-card"><div class="icon-badge">💊</div><h3>Medicine corner</h3><p>Browse, edit and remove medicines.</p></a>
+        <a href="{% url 'medicine_create' %}" class="card service-card"><div class="icon-badge">➕</div><h3>Add a medicine</h3><p>List a new product in the corner.</p></a>
+        <a href="{% url 'admin:index' %}" class="card service-card"><div class="icon-badge">🛠️</div><h3>Admin dashboard</h3><p>Users, appointments and system records.</p></a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

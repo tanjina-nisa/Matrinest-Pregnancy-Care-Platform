@@ -1,0 +1,79 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{% block title %}MatriNest{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="{% url 'landing' %}" class="brand">
+      <svg class="nestmark" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#F4DFE2"/>
+        <path d="M8 28c4-10 28-10 32 0" stroke="#C2566B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M12 22c3.5-7 20.5-7 24 0" stroke="#C2566B" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+        <circle cx="24" cy="17" r="4.4" fill="#C2566B"/>
+        <circle cx="24" cy="17" r="1.7" fill="#FBF4EC"/>
+      </svg>
+      <span class="brand-name">মাতৃNest</span>
+    </a>
+    <nav class="main-nav">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Home</a>
+        {% if user.is_patient %}
+          <a href="{% url 'medicine_list' %}">Medicines</a>
+          <a href="{% url 'appointments' %}">Appointments</a>
+          <a href="{% url 'health' %}">Health</a>
+        {% elif user.is_doctor %}
+          <a href="{% url 'doctor_appointments' %}">Patient requests</a>
+        {% else %}
+          <a href="{% url 'medicine_list' %}">Medicines</a>
+          <a href="{% url 'medicine_create' %}">Add medicine</a>
+          <a href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
+        <a href="{% url 'help' %}">Help</a>
+        <a href="{% url 'profile' %}" class="pill-outline">👤 {{ user.display_name }}</a>
+        <form method="post" action="{% url 'logout' %}" class="nav-form">
+          {% csrf_token %}
+          <button type="submit" class="nav-logout">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'medicine_list' %}">Medicines</a>
+        <a href="{% url 'help' %}">Help</a>
+        <a href="{% url 'login' %}">Log in</a>
+        <a href="{% url 'signup' %}" class="pill-solid">Sign up</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main>
+  {% if messages %}
+    <div class="wrap messages-stack">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="brand-name" style="font-family:var(--font-display); font-weight:700; font-size:1.15rem;">মাতৃNest</span>
+      <p style="margin-top:4px;">The safe nest every mom and baby deserve.</p>
+    </div>
+    <div class="foot-links">
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'help' %}">Help</a>
+      <a href="{% url 'medicine_list' %}">Medicines</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

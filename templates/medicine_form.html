@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit medicine{% else %}Add medicine{% endif %} — MatriNest{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:54px;">
+  <div class="form-shell wide">
+    <h2>{% if editing %}Edit {{ medicine.name }}{% else %}Add medicine{% endif %}</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include '_form_fields.html' %}
+      <button type="submit" class="btn btn-primary btn-block">{% if editing %}Save changes{% else %}Add medicine{% endif %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

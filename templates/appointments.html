@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Appointments — MatriNest{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap"><span class="eyebrow">Appointments</span><h1>Book a doctor or nurse</h1><p>Gynecologist, pediatrician, nutritionist, psychologist or general physician — choose what you need.</p></div>
+</section>
+<section class="section" style="padding-top:24px;">
+  <div class="wrap" style="display:flex; gap:48px; align-items:flex-start; flex-wrap:wrap;">
+    <div class="form-shell wide" style="margin:0; flex:1.1; min-width:320px;">
+      <h2 style="font-size:1.35rem;">New appointment</h2>
+      <p class="sub">The doctor will confirm the time with you.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn btn-primary btn-block">Book appointment</button>
+      </form>
+    </div>
+    <div style="flex:1; min-width:280px;">
+      <h3 style="font-size:1.1rem; margin-bottom:16px;">Your appointments</h3>
+      {% for appt in appointments %}
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div><strong>{{ appt.doctor.display_name|default:"Doctor" }}</strong><p style="font-size:0.85rem; margin-top:2px;">{{ appt.specialization }}</p></div>
+            <span class="tag-pill">{{ appt.date|date:"Y-m-d" }} · {{ appt.time|time:"H:i" }}</span>
+          </div>
+          <p class="muted" style="margin-top:8px;">Status: {{ appt.get_status_display }}</p>
+          {% if appt.status == "pending" or appt.status == "confirmed" %}
+            <form method="post" action="{% url 'cancel_appointment' appt.pk %}" class="inline-form" style="margin-top:8px;">
+              {% csrf_token %}<button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+            </form>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="muted">No appointments yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

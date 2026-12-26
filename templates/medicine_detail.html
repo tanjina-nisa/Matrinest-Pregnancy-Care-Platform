@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ medicine.name }} — MatriNest{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:54px;">
+  <div class="wrap detail-layout" style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start;">
+    <div style="flex:1; min-width:280px;">
+      {% if medicine.image %}<img class="med-detail-img" src="{{ medicine.image.url }}" alt="{{ medicine.name }}">{% else %}<div class="card" style="font-size:5rem; text-align:center;">💊</div>{% endif %}
+    </div>
+    <div class="detail-body" style="flex:1.2; min-width:280px;">
+      <span class="eyebrow">{{ medicine.category|default:"Medicine" }}</span>
+      <h1 style="font-size:2rem; margin-top:10px;">{{ medicine.name }}</h1>
+      <div class="med-price" style="margin:14px 0;">৳{{ medicine.price }}</div>
+      <p>{{ medicine.description|default:"No description yet."|linebreaksbr }}</p>
+      <div style="display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;">
+        <a href="{% url 'medicine_list' %}" class="btn btn-secondary">Back to medicines</a>
+        {% if user.is_clinic_admin %}
+          <a href="{% url 'medicine_update' medicine.pk %}" class="btn btn-ghost">Edit</a>
+          <form method="post" action="{% url 'medicine_delete' medicine.pk %}" class="inline-form" onsubmit="return confirm('Remove this medicine?');">
+            {% csrf_token %}<button type="submit" class="btn btn-danger">Remove</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

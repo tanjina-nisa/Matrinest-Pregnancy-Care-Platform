@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Patient requests — MatriNest{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap"><span class="eyebrow">Doctor dashboard</span><h1>Patient requests</h1><p>Appointments booked with you. Confirm, complete or cancel them here.</p></div>
+</section>
+<section class="section" style="padding-top:24px;">
+  <div class="wrap table-wrap">
+    {% if appointments %}
+    <table class="simple">
+      <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Specialization</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead>
+      <tbody>
+      {% for appt in appointments %}
+        <tr>
+          <td>{{ appt.date|date:"Y-m-d" }}</td>
+          <td>{{ appt.time|time:"H:i" }}</td>
+          <td>{{ appt.patient.display_name }}<br><span class="muted">{{ appt.patient.email }}</span></td>
+          <td>{{ appt.specialization }}</td>
+          <td>{{ appt.reason|default:"—"|linebreaksbr }}</td>
+          <td><span class="status-pill">{{ appt.get_status_display }}</span></td>
+          <td>
+            <form method="post" action="{% url 'update_appointment_status' appt.pk %}" class="inline-form">
+              {% csrf_token %}
+              <select name="status">
+                {% for value, label in statuses %}
+                  <option value="{{ value }}" {% if value == appt.status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="muted">No appointment requests yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

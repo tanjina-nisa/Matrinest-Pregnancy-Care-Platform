@@ -91,15 +91,19 @@ MatriNest focuses on delivering a seamless healthcare experience while ensuring 
 ## 📂 Project Structure
 
 ```text
-MatriNest/
-├── users/
-├── myapp/
-├── templates/
-├── static/
-├── media/
-├── requirements.txt
+matrinest-pregnancy-care-platform/
 ├── manage.py
-└── README.md
+├── requirements.txt
+├── build.sh              # Render build step
+├── render.yaml           # Render blueprint
+├── Procfile              # gunicorn start command
+├── matrinest/            # project settings, root URLs, WSGI
+├── users/                # custom email-login User model, roles, signup/login/profile
+├── myapp/                # medicines, appointments, health, mood, SOS, ambulance, nurse
+│   └── management/commands/seed_demo.py
+├── templates/            # Django templates (base layout + every page)
+├── static/css/           # style.css (original design) + app.css
+└── Matrinest_Static_Preview/   # original static HTML mockups, kept for reference
 ```
 
 ---
@@ -107,9 +111,8 @@ MatriNest/
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/your-username/MatriNest.git
-
-cd MatriNest
+git clone https://github.com/tanjina-nisa/matrinest-pregnancy-care-platform.git
+cd matrinest-pregnancy-care-platform
 
 python -m venv venv
 
@@ -122,9 +125,8 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 python manage.py migrate
-
-python manage.py createsuperuser
-
+python manage.py seed_demo          # optional: demo accounts and medicines
+python manage.py createsuperuser    # or use the admin account from seed_demo
 python manage.py runserver
 ```
 
@@ -139,6 +141,23 @@ Admin Panel:
 ```
 http://127.0.0.1:8000/admin/
 ```
+
+Demo accounts (after `seed_demo`, password `DemoPass123!`):
+
+| Role    | Email                          |
+|---------|--------------------------------|
+| Patient | nisa@matrinest.local           |
+| Doctor  | dr.farzana@matrinest.local     |
+| Admin   | admin@matrinest.local          |
+
+Run the tests with `python manage.py test`.
+
+### Deploying on Render
+
+1. Push this repo to GitHub, then in Render choose **New → Blueprint** and select the repo. `render.yaml` sets the build and start commands.
+2. Set `DJANGO_ALLOWED_HOSTS` if you use a custom domain. Render's own hostname is picked up automatically.
+3. Optional: add a Render Postgres database and set `DATABASE_URL`. Without it the app uses SQLite, which is reset on each deploy on Render's free tier.
+4. Uploaded medicine images are stored on the local disk, so they also reset on redeploy. Use object storage for production images.
 
 ---
 

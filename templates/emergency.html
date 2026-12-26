@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Emergency SOS — MatriNest{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap"><span class="eyebrow">Emergency</span><h1>Send an emergency alert</h1><p>Use this for urgent pregnancy or newborn emergencies. Your location and message go to the care team.</p></div>
+</section>
+<section class="section" style="padding-top:24px;">
+  <div class="wrap" style="display:flex; gap:48px; align-items:flex-start; flex-wrap:wrap;">
+    <div class="form-shell wide" style="margin:0; flex:1; min-width:320px;">
+      <div class="sos-banner" style="margin-bottom:18px;">If this is life-threatening, call 999 (Bangladesh emergency) first.</div>
+      <form method="post">
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn btn-primary btn-block">Send SOS</button>
+      </form>
+    </div>
+    <div style="flex:1; min-width:280px;">
+      <h3 style="font-size:1.1rem; margin-bottom:16px;">Your recent alerts</h3>
+      {% for a in alerts %}
+        <div class="card" style="margin-bottom:12px;">
+          <strong>{{ a.location }}</strong> <span class="muted">· {{ a.created_at|date:"Y-m-d H:i" }}</span>
+          <p class="muted" style="margin-top:4px;">{% if a.resolved %}Resolved{% else %}Open{% endif %}</p>
+        </div>
+      {% empty %}
+        <p class="muted">No alerts sent.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

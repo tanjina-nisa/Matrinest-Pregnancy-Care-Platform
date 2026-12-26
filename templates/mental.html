@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Mental wellness — MatriNest{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="wrap"><span class="eyebrow">Mental wellness</span><h1>You're allowed to not be okay.</h1><p>Check in with how you're really doing. No judgement here.</p></div>
+</section>
+<section class="section" style="padding-top:24px;">
+  <div class="wrap" style="display:flex; gap:48px; align-items:flex-start; flex-wrap:wrap;">
+    <div class="form-shell wide" style="margin:0; flex:1; min-width:320px;">
+      <h2 style="font-size:1.35rem;">Mood check-in</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% include '_form_fields.html' %}
+        <button type="submit" class="btn btn-primary btn-block">Check in</button>
+      </form>
+      <p class="muted" style="margin-top:18px;">If you ever feel unsafe or have thoughts of harming yourself, please contact emergency services right away.</p>
+    </div>
+    <div style="flex:1; min-width:280px;">
+      <h3 style="font-size:1.1rem; margin-bottom:16px;">Your recent check-ins</h3>
+      {% for c in history %}
+        <div class="card" style="margin-bottom:12px;">
+          <strong>{{ c.get_mood_display }}</strong> <span class="muted">· {{ c.created_at|date:"Y-m-d H:i" }}</span>
+          {% if c.note %}<p style="margin-top:6px;">{{ c.note }}</p>{% endif %}
+        </div>
+      {% empty %}
+        <p class="muted">No check-ins yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

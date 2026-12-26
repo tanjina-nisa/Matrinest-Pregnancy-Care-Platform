@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: matrinest
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn matrinest.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
